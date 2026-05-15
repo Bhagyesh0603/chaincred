@@ -1,0 +1,26 @@
+"use client";
+
+import { ConnectButton } from "@rainbow-me/rainbowkit";
+import Link from "next/link";
+import { ShieldCheck } from "lucide-react";
+
+export function Navbar() {
+  return (
+    <nav className="border-b border-white/10 bg-black/50 backdrop-blur-md sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+            <ShieldCheck className="h-6 w-6 text-primary" />
+            <span className="font-bold text-xl tracking-tight">ProofFlow AI</span>
+          </Link>
+          <div className="flex items-center gap-4">
+            <Link href="/explore" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors hidden sm:block">
+              Explore
+            </Link>
+            <ConnectButton />
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}
