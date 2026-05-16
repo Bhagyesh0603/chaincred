@@ -1,10 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useUGF } from "@tychilabs/react-ugf";
+import { useUGFModal } from "@tychilabs/react-ugf";
 import { parseEther } from "viem";
 import { useAccount } from "wagmi";
+import { BrowserProvider } from "ethers";
+
+import { Contract } from "ethers";
 
 const GIGCHAIN_ABI = [
   {
@@ -31,8 +34,30 @@ export default function PostGigPage() {
   const [price, setPrice] = useState("10"); // Default 10 USDC/ETH
   const [gigData, setGigData] = useState<{ title: string; description: string } | null>(null);
   
-  const { sendGaslessTransaction } = useUGF();
+  const { openUGF, result } = useUGFModal();
   const { address } = useAccount();
+
+  // Handle result from UGF Modal
+  useEffect(() => {
+    if (result?.txHash && isPublishing && gigData && address) {
+      // Save it to the database once gasless tx completes
+      fetch("/api/gigs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: gigData.title,
+          description: gigData.description,
+          price: price,
+          freelancer: address,
+          txHash: result.txHash
+        })
+      }).then(() => {
+        setIsPublishing(false);
+        alert(`Gig Posted Gasless-ly! TxHash: ${result.txHash}`);
+        router.push("/dashboard");
+      });
+    }
+  }, [result, isPublishing, gigData, price, address, router]);
 
   const generateGig = async () => {
     if (!keywords) return;
@@ -72,32 +97,34 @@ export default function PostGigPage() {
          return;
       }
 
-      const txHash = await sendGaslessTransaction({
-        to: GIGCHAIN_ADDRESS,
-        abi: GIGCHAIN_ABI,
-        functionName: "postGig",
-        args: [gigData.title, gigData.description, parseEther(price)],
+      // We need to request the modern injected provider
+      if (!(window as any).ethereum) {
+         alert("No ethereum wallet found");
+         setIsPublishing(false);
+         return;
+      }
+
+      const provider = new BrowserProvider((window as any).ethereum);
+      const signer = await provider.getSigner();
+
+      // Encode the transaction data
+      const contract = new Contract(GIGCHAIN_ADDRESS, GIGCHAIN_ABI, signer);
+      const tx = await contract.postGig.populateTransaction(
+        gigData.title, 
+        gigData.description, 
+        parseEther(price)
+      );
+
+      // Open the UGF Modal for gasless confirmation
+      openUGF({
+        signer,
+        tx,
+        destChainId: "84532" // Base Sepolia
       });
 
-      // Saving to the Prisma Database!
-      await fetch("/api/gigs", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title: gigData.title,
-          description: gigData.description,
-          price: price,
-          freelancer: address,
-          txHash: txHash
-        })
-      });
-
-      alert(`Gig Posted Gasless-ly! TxHash: ${txHash}`);
-      router.push("/dashboard");
     } catch (error) {
       console.error("Gasless Tx Failed:", error);
       alert("Error publishing gig. See console.");
-    } finally {
       setIsPublishing(false);
     }
   };
