@@ -14,6 +14,9 @@ export function Navbar() {
             <span className="font-bold text-xl tracking-tight">GigChain</span>
           </Link>
           <div className="flex items-center gap-4">
+            <Link href="/post" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors hidden sm:block">
+              Post a Gig
+            </Link>
             <Link href="/dashboard" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors hidden sm:block">
               My Gigs & Orders
             </Link>
