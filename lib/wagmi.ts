@@ -1,11 +1,18 @@
-import { getDefaultConfig } from "@rainbow-me/rainbowkit";
+import { createConfig, http } from "wagmi";
 import { baseSepolia } from "wagmi/chains";
+import { injected, metaMask, coinbaseWallet } from "wagmi/connectors";
 
-export const wagmiAdapter = getDefaultConfig({
-  appName: "ProofFlow AI",
-  // IMPORTANT: You MUST use a real Project ID from https://cloud.walletconnect.com for the connection to work.
-  // The 'Proposal expired' error occurs because the fake/dummy project ID is rejected by WalletConnect.
-  projectId: "c18a91f5d9472e0a294d13fb590a2a4b", 
+// Zero cost wallet config — no WalletConnect, no signups needed.
+// Works with MetaMask extension, Coinbase Wallet extension, or any injected wallet.
+export const wagmiAdapter = createConfig({
   chains: [baseSepolia],
-  ssr: true, // If your dApp uses server side rendering (SSR)
+  connectors: [
+    injected(),
+    metaMask(),
+    coinbaseWallet({ appName: "ProofFlow AI" }),
+  ],
+  transports: {
+    [baseSepolia.id]: http(),
+  },
+  ssr: true,
 });

@@ -10,15 +10,27 @@ datasource db {
   url      = "file:./dev.db"
 }
 
-model Credential {
+model Gig {
   id            Int      @id @default(autoincrement())
-  walletAddress String
+  contractId    Int      @unique    // ID from smart contract
+  freelancer    String              // wallet address
   title         String
-  score         Int
-  skillsJson    String   // JSON: [{"skill":"React","score":82}, ...]
-  summary       String
-  repoUrl       String
-  txHash        String   @unique
-  contractId    Int
+  description   String
+  category      String
+  price         Float              // in Mock USD
+  active        Boolean  @default(true)
   createdAt     DateTime @default(now())
+  orders        Order[]
+}
+
+model Order {
+  id            Int      @id @default(autoincrement())
+  contractId    Int      @unique
+  gigId         Int
+  gig           Gig      @relation(fields: [gigId], references: [id])
+  client        String
+  freelancer    String
+  amount        Float
+  status        String   @default("active")  // active|completed|disputed
+  lockTxHash    String
 }

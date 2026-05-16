@@ -5,15 +5,16 @@ import crypto from 'crypto';
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { walletAddress, title, score, skillsJson, summary, repoUrl } = body;
+    const { walletAddress, title, score, skillsJson, summary, repoUrl, txHash } = body;
 
     if (!walletAddress || !title || score === undefined || !skillsJson || !repoUrl) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
-    // Risk Mitigation: Mocking UGF transaction for the demo flow first.
-    // In a real scenario, we'd use the UGF SDK to interact with Base Sepolia here.
-    const mockTxHash = '0x' + crypto.randomBytes(32).toString('hex');
+    // UGF handled the transaction on the frontend!
+    // We expect the frontend to pass the real `txHash` returned by UGF.
+    // If it's missing (e.g., testing without completing), we fall back to a mock hash.
+    const finalTxHash = txHash || ('0x' + crypto.randomBytes(32).toString('hex'));
     const mockContractId = Math.floor(Math.random() * 1000000);
 
     // Save to database
@@ -25,15 +26,15 @@ export async function POST(req: Request) {
         skillsJson,
         summary: summary || '',
         repoUrl,
-        txHash: mockTxHash,
+        txHash: finalTxHash,
         contractId: mockContractId,
       },
     });
 
     return NextResponse.json({
       credentialId: credential.id,
-      txHash: mockTxHash,
-      verifyUrl: `https://sepolia.basescan.org/tx/${mockTxHash}`, // Mock explorer link
+      txHash: finalTxHash,
+      verifyUrl: `https://sepolia.basescan.org/tx/${finalTxHash}`, 
     });
 
   } catch (error: any) {

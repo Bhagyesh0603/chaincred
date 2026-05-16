@@ -1,8 +1,8 @@
 "use client";
 
-import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { ConnectWalletButton } from "@/components/connect-button";
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
+import { Briefcase } from "lucide-react";
 
 export function Navbar() {
   return (
@@ -10,14 +10,14 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-            <ShieldCheck className="h-6 w-6 text-primary" />
-            <span className="font-bold text-xl tracking-tight">ProofFlow AI</span>
+            <Briefcase className="h-6 w-6 text-primary" />
+            <span className="font-bold text-xl tracking-tight">GigChain</span>
           </Link>
           <div className="flex items-center gap-4">
-            <Link href="/explore" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors hidden sm:block">
-              Explore
+            <Link href="/dashboard" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors hidden sm:block">
+              My Gigs & Orders
             </Link>
-            <ConnectButton />
+            <ConnectWalletButton />
           </div>
         </div>
       </div>

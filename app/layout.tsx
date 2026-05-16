@@ -15,8 +15,8 @@ const robotoMono = Roboto_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ProofFlow AI",
-  description: "Prove your skills. On-chain. Gasless.",
+  title: "GigChain",
+  description: "Gasless Freelance Micro-Payment Platform",
 };
 
 export default function RootLayout({
