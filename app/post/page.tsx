@@ -1,16 +1,11 @@
 "use client";
 
-<<<<<<< Updated upstream
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-=======
-import { useState } from "react";
->>>>>>> Stashed changes
 import { useRouter } from "next/navigation";
-import { useUGF } from "@tychilabs/react-ugf";
+import { useUGFModal } from "@tychilabs/react-ugf";
 import { parseEther } from "viem";
 import { useAccount } from "wagmi";
-<<<<<<< Updated upstream
 import { BrowserProvider, Contract } from "ethers";
 import {
   ArrowLeft,
@@ -18,8 +13,6 @@ import {
   Sparkles,
   Wand2,
 } from "lucide-react";
-=======
->>>>>>> Stashed changes
 
 const GIGCHAIN_ABI = [
   {
@@ -39,7 +32,6 @@ const GIGCHAIN_ADDRESS = "0x0000000000000000000000000000000000000000";
 
 export default function PostGigPage() {
   const router = useRouter();
-<<<<<<< Updated upstream
   const { openUGF, result } = useUGFModal();
   const { address } = useAccount();
 
@@ -85,17 +77,6 @@ export default function PostGigPage() {
     }
   }, [result, isPublishing, address, title, description, price, router]);
 
-=======
-  const [keywords, setKeywords] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [isPublishing, setIsPublishing] = useState(false);
-  const [price, setPrice] = useState("10"); // Default 10 USDC/ETH
-  const [gigData, setGigData] = useState<{ title: string; description: string } | null>(null);
-  
-  const { sendGaslessTransaction } = useUGF();
-  const { address } = useAccount();
-
->>>>>>> Stashed changes
   const generateGig = async () => {
     if (!keywords.trim()) return;
     setLoading(true);
@@ -138,71 +119,32 @@ export default function PostGigPage() {
 
     setIsPublishing(true);
     try {
-<<<<<<< Updated upstream
-      if (GIGCHAIN_ADDRESS === "0x0000000000000000000000000000000000000000") {
-         alert("Please deploy the Smart Contract first and insert the Address!");
-         setIsPublishing(false);
-         return;
-=======
-<<<<<<< Updated upstream
       if (!(window as any).ethereum) {
         alert("No ethereum wallet found");
         setIsPublishing(false);
         return;
->>>>>>> Stashed changes
       }
 
-      const txHash = await sendGaslessTransaction({
-        to: GIGCHAIN_ADDRESS,
-        abi: GIGCHAIN_ABI,
-        functionName: "postGig",
-        args: [title.trim(), description.trim(), parseEther(price)],
-      });
-<<<<<<< Updated upstream
-=======
-=======
-      if (GIGCHAIN_ADDRESS === "0x0000000000000000000000000000000000000000") {
-         alert("Please deploy the Smart Contract first and insert the Address!");
-         setIsPublishing(false);
-         return;
-      }
+      const provider = new BrowserProvider((window as any).ethereum);
+      const signer = await provider.getSigner();
 
-      const txHash = await sendGaslessTransaction({
-        to: GIGCHAIN_ADDRESS,
-        abi: GIGCHAIN_ABI,
-        functionName: "postGig",
-        args: [gigData.title, gigData.description, parseEther(price)],
-      });
->>>>>>> Stashed changes
+      const contract = new Contract(GIGCHAIN_ADDRESS, GIGCHAIN_ABI, signer);
+      const tx = await contract.postGig.populateTransaction(
+        title.trim(),
+        description.trim(),
+        parseEther(price)
+      );
 
-      // Saving to the Prisma Database!
-      await fetch("/api/gigs", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-<<<<<<< Updated upstream
-          title: title.trim(),
-          description: description.trim(),
-=======
-          title: gigData.title,
-          description: gigData.description,
->>>>>>> Stashed changes
-          price: price,
-          freelancer: address,
-          txHash: txHash
-        })
+      // Open UGF Modal to handle the transaction gaslessly
+      openUGF({
+        signer,
+        tx,
+        destChainId: "84532",
       });
-
-      alert(`Gig Posted Gasless-ly! TxHash: ${txHash}`);
-      router.push("/dashboard");
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
->>>>>>> Stashed changes
+      
     } catch (error) {
       console.error("Gasless Tx Failed:", error);
       alert("Error publishing gig. See console.");
-    } finally {
       setIsPublishing(false);
     }
   };
