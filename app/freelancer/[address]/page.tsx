@@ -1,6 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 import Link from 'next/link';
-import { HireButton } from '@/components/hire-button';
+import GigActionButtons from '../../dashboard/GigActionButtons';
 
 const prisma = new PrismaClient();
 
@@ -63,7 +63,7 @@ export default async function FreelancerProfilePage({ params }: { params: { addr
                 </p>
               </div>
               <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
-                <HireButton gigId={gig.id} amount={gig.price} />
+                <GigActionButtons gig={gig} />
               </div>
             </div>
           ))

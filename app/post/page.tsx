@@ -76,7 +76,6 @@ export default function PostGigPage() {
         });
     }
   }, [result, isPublishing, address, title, description, price, router]);
-
   const generateGig = async () => {
     if (!keywords.trim()) return;
     setLoading(true);
@@ -119,6 +118,30 @@ export default function PostGigPage() {
 
     setIsPublishing(true);
     try {
+      if (GIGCHAIN_ADDRESS === "0x0000000000000000000000000000000000000000") {
+         // MOCK MODE: Simulate web3 transaction and save straight to database
+         await new Promise(resolve => setTimeout(resolve, 2500));
+         const mockHash = `0xMockGig${Date.now()}`;
+         
+         await fetch("/api/gigs", {
+           method: "POST",
+           headers: { "Content-Type": "application/json" },
+           body: JSON.stringify({
+             title: title.trim(),
+             description: description.trim(),
+             price: price,
+             freelancer: address,
+             txHash: mockHash
+           })
+         });
+
+         alert(`✅ Mock: Gig Posted Gasless-ly! (Fake Hash: ${mockHash})`);
+         router.push("/dashboard");
+         
+         setIsPublishing(false);
+         return;
+      }
+
       if (!(window as any).ethereum) {
         alert("No ethereum wallet found");
         setIsPublishing(false);
@@ -135,16 +158,15 @@ export default function PostGigPage() {
         parseEther(price)
       );
 
-      // Open UGF Modal to handle the transaction gaslessly
       openUGF({
         signer,
         tx,
         destChainId: "84532",
       });
-      
     } catch (error) {
       console.error("Gasless Tx Failed:", error);
       alert("Error publishing gig. See console.");
+    } finally {
       setIsPublishing(false);
     }
   };
