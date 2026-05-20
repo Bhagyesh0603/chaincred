@@ -138,6 +138,29 @@ export default function PostGigPage() {
 
     setIsPublishing(true);
     try {
+<<<<<<< Updated upstream
+      if (GIGCHAIN_ADDRESS === "0x0000000000000000000000000000000000000000") {
+         alert("Please deploy the Smart Contract first and insert the Address!");
+         setIsPublishing(false);
+         return;
+=======
+<<<<<<< Updated upstream
+      if (!(window as any).ethereum) {
+        alert("No ethereum wallet found");
+        setIsPublishing(false);
+        return;
+>>>>>>> Stashed changes
+      }
+
+      const txHash = await sendGaslessTransaction({
+        to: GIGCHAIN_ADDRESS,
+        abi: GIGCHAIN_ABI,
+        functionName: "postGig",
+        args: [title.trim(), description.trim(), parseEther(price)],
+      });
+<<<<<<< Updated upstream
+=======
+=======
       if (GIGCHAIN_ADDRESS === "0x0000000000000000000000000000000000000000") {
          alert("Please deploy the Smart Contract first and insert the Address!");
          setIsPublishing(false);
@@ -148,16 +171,22 @@ export default function PostGigPage() {
         to: GIGCHAIN_ADDRESS,
         abi: GIGCHAIN_ABI,
         functionName: "postGig",
-        args: [title.trim(), description.trim(), parseEther(price)],
+        args: [gigData.title, gigData.description, parseEther(price)],
       });
+>>>>>>> Stashed changes
 
       // Saving to the Prisma Database!
       await fetch("/api/gigs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+<<<<<<< Updated upstream
           title: title.trim(),
           description: description.trim(),
+=======
+          title: gigData.title,
+          description: gigData.description,
+>>>>>>> Stashed changes
           price: price,
           freelancer: address,
           txHash: txHash
@@ -166,6 +195,10 @@ export default function PostGigPage() {
 
       alert(`Gig Posted Gasless-ly! TxHash: ${txHash}`);
       router.push("/dashboard");
+<<<<<<< Updated upstream
+=======
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
     } catch (error) {
       console.error("Gasless Tx Failed:", error);
       alert("Error publishing gig. See console.");
