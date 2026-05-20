@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GigChain - Startup Logo Design</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-on-surface": "#2e2f43",
+                        "tertiary-fixed-dim": "#d0bcff",
+                        "on-background": "#e1e0fb",
+                        "error-container": "#93000a",
+                        "tertiary": "#d0bcff",
+                        "on-primary-fixed": "#001a42",
+                        "on-surface-variant": "#c2c6d6",
+                        "surface-container-lowest": "#0b0c1f",
+                        "secondary": "#e5fff7",
+                        "primary-container": "#4d8eff",
+                        "on-tertiary-container": "#340080",
+                        "surface-container-high": "#27283d",
+                        "secondary-fixed-dim": "#00dfc1",
+                        "surface-container-low": "#191a2d",
+                        "on-primary-container": "#00285d",
+                        "background": "#111225",
+                        "secondary-container": "#00f8d7",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-secondary-container": "#006e5e",
+                        "on-tertiary-fixed": "#23005c",
+                        "on-secondary-fixed": "#00201b",
+                        "surface-tint": "#adc6ff",
+                        "surface-variant": "#323348",
+                        "inverse-primary": "#005ac2",
+                        "on-surface": "#e1e0fb",
+                        "outline": "#8c909f",
+                        "tertiary-container": "#a078ff",
+                        "secondary-fixed": "#18fedd",
+                        "tertiary-fixed": "#e9ddff",
+                        "surface": "#111225",
+                        "on-error": "#690005",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-primary": "#002e6a",
+                        "primary": "#adc6ff",
+                        "inverse-surface": "#e1e0fb",
+                        "on-tertiary-fixed-variant": "#5516be",
+                        "outline-variant": "#424754",
+                        "surface-bright": "#37374d",
+                        "surface-container": "#1d1e32",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#005045",
+                        "surface-dim": "#111225",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#00382f",
+                        "surface-container-highest": "#323348",
+                        "primary-fixed": "#d8e2ff",
+                        "on-tertiary": "#3c0091"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "xl": "64px",
+                        "lg": "40px",
+                        "md": "24px",
+                        "sm": "16px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "xs": "8px",
+                        "max-width": "1280px",
+                        "base": "4px",
+                        "margin-desktop": "80px"
+                    },
+                    fontFamily: {
+                        "headline-xl": ["Geist", "sans-serif"],
+                        "data-point": ["JetBrains Mono", "monospace"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-lg-mobile": ["Geist", "sans-serif"],
+                        "mono-label": ["JetBrains Mono", "monospace"],
+                        "headline-lg": ["Geist", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"]
+                    },
+                    fontSize: {
+                        "headline-xl": ["48px", { lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "700" }],
+                        "data-point": ["14px", { lineHeight: "1", letterSpacing: "-0.01em", fontWeight: "400" }],
+                        "body-md": ["16px", { lineHeight: "1.6", letterSpacing: "0em", fontWeight: "400" }],
+                        "headline-lg-mobile": ["28px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "mono-label": ["12px", { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "500" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "body-sm": ["14px", { lineHeight: "1.5", letterSpacing: "0em", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar Shared Component -->
+<nav class="fixed top-0 left-0 w-full z-[100] flex items-center justify-between px-margin-mobile md:px-margin-desktop py-4 bg-background/40 backdrop-blur-md border-b border-white/10 shadow-[0_0_20px_rgba(0,250,217,0.05)]">
+<div class="flex items-center gap-md">
+<a class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary-fixed tracking-tight" href="#">GigChain</a>
+<!-- Search Bar (on_left) -->
+<div class="hidden md:flex items-center bg-surface-container-high border border-outline-variant rounded-full px-sm py-2 ml-lg focus-within:border-primary focus-within:shadow-[0_0_15px_rgba(173,198,255,0.2)] transition-all">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm text-on-surface placeholder-on-surface-variant ml-xs w-64 outline-none" placeholder="Search gigs, freelancers..." type="text"/>
+</div>
+</div>
+<ul class="hidden lg:flex items-center gap-lg">
+<li><a class="font-body-md text-body-md text-secondary-fixed border-b-2 border-secondary-fixed pb-1 hover:bg-surface-variant/20 transition-all duration-300 active:scale-95 duration-150" href="#">Explore</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/20 transition-all duration-300 active:scale-95 duration-150" href="#">My Gigs</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/20 transition-all duration-300 active:scale-95 duration-150" href="#">Post a Gig</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/20 transition-all duration-300 active:scale-95 duration-150" href="#">Governance</a></li>
+</ul>
+<div class="flex items-center gap-sm">
+<button class="hidden md:flex items-center justify-center bg-surface-container border border-outline-variant text-on-surface font-mono-label text-mono-label px-md py-sm rounded-full hover:border-secondary-fixed hover:text-secondary-fixed transition-colors">
+                Connect Wallet
+            </button>
+<div class="w-10 h-10 rounded-full bg-surface-variant border border-outline flex items-center justify-center overflow-hidden shrink-0 cursor-pointer">
+<img alt="User wallet avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDva47cYvbYQGEdUnRakaIzZTOMFgUtJzQh8OHGGx9EJ-q0oMiTdlw6rKGl8WHI197okhisjqddt7Sh8N8I8Uy9sXOxSkN3lcfNmV1_OtPXQAaTyYu16CcZlYuXRh3RIkz4THHkEqt7x0gOXziFzODY1-7RwBXHP2uqvzY6cTrj7NNH4NV5Runtmd1HcsfPMYi7mr54565vXRHpZopZUkLVLs55awEK47tVsNipNnCODhsPkTP1aJxaaPGPQYmzzkVGz2Ku8JtP-5A"/>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow pt-24 pb-xl px-margin-mobile md:px-margin-desktop w-full max-w-[max-width] mx-auto mt-lg">
+<!-- Breadcrumbs & Status -->
+<div class="flex items-center justify-between mb-lg">
+<div class="flex items-center gap-xs text-on-surface-variant font-mono-label text-mono-label">
+<a class="hover:text-primary transition-colors" href="#">Explore</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Design</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface">Brand Identity</span>
+</div>
+<div class="flex items-center gap-sm bg-surface-container-low border border-outline-variant rounded-full px-sm py-1">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></div>
+<span class="font-mono-label text-mono-label text-secondary-fixed">Smart Contract Ready</span>
+</div>
+</div>
+<!-- Layout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xl">
+<!-- Left Column: Gig Details (Canvas) -->
+<div class="lg:col-span-8 flex flex-col gap-lg">
+<!-- Header -->
+<div>
+<h1 class="font-headline-xl text-headline-lg-mobile md:text-headline-xl text-on-surface mb-sm">Modern Startup Logo Design &amp; Brand Identity Guide</h1>
+<div class="flex flex-wrap items-center gap-md font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">star</span>
+<span class="text-on-surface font-medium">4.9</span>
+<span>(124 verified reviews)</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>Avg. Delivery: 4 Days</span>
+</div>
+</div>
+</div>
+<!-- Hero Image/Gallery -->
+<div class="w-full aspect-video rounded-xl bg-surface-variant border border-white/10 overflow-hidden relative group">
+<img alt="A high-tech, cyber-corporate digital interface showcasing a sleek startup logo design process. The scene features multiple glowing, translucent glassmorphism panels hovering over a dark, deep indigo background. Vibrant cyan and electric blue accents highlight typography and vector geometry tools. The overall mood is modern, professional, and indicative of a cutting-edge Web3 design agency." class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A high-tech, cyber-corporate digital interface showcasing a sleek startup logo design process. The scene features multiple glowing, translucent glassmorphism panels hovering over a dark, deep indigo background. Vibrant cyan and electric blue accents highlight typography and vector geometry tools. The overall mood is modern, professional, and indicative of a cutting-edge Web3 design agency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ-aCUsA5xE2ygdkBeTSP3vNLnWCs14wAhpTEedcjb09asst_oorVh_UkxyXWqH-eZi92GIQd144SZ0V4Yy0oQzXRNeV5IDYD2fUqzcQeTlavlGfltNuuJX9-4jG1BiOtrxxMkE_u7hsqU9Q7t4ABIemG2D-syDC7mBvhev22jMjVuuj_kmkj02LOWKpjKnk96yLF74xIT5tr6gnQ89m80HMJh5BvN8fjRYvtFiMopp9dfab2xNOY8vNjNYhTEU5IIuulD1ynJVyA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60"></div>
+</div>
+<!-- About this Gig (Glass Card) -->
+<div class="bg-surface-container-low/40 backdrop-blur-md border border-white/10 rounded-xl p-md md:p-lg shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-md">About This Gig</h2>
+<div class="font-body-md text-body-md text-on-surface-variant space-y-4">
+<p>I specialize in crafting minimalist, high-impact brand identities for Web3 startups, SaaS platforms, and cutting-edge tech companies. My approach combines cyber-corporate aesthetics with timeless geometric principles to ensure your logo scales perfectly from a favicon to a billboard.</p>
+<p>Every design is delivered as fully scalable vector graphics alongside a comprehensive brand guideline document detailing color tokens, typography scales, and structural usage rules.</p>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface mt-sm mb-xs">What you receive:</h3>
+<ul class="list-none space-y-2">
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px] mt-1">check_circle</span>
+<span>3 Initial Unique Logo Concepts</span>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px] mt-1">check_circle</span>
+<span>Source Files (AI, EPS, SVG, PDF)</span>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px] mt-1">check_circle</span>
+<span>High-Resolution PNG &amp; JPEG</span>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px] mt-1">check_circle</span>
+<span>Interactive Brand Guidelines Document</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Right Column: Action & Details (Sticky Side) -->
+<div class="lg:col-span-4 flex flex-col gap-md lg:sticky lg:top-32 h-fit">
+<!-- Pricing & Action Card (Level 2 Active/Floating) -->
+<div class="bg-surface/60 backdrop-blur-xl border border-white/10 p-md rounded-xl shadow-[0_0_20px_rgba(0,250,217,0.15)] relative overflow-hidden group">
+<!-- Subtle inner glow top border -->
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-white/2 to-white/20 to-white/2"></div>
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Standard Package</h3>
+<span class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary-fixed font-bold">500 USDC</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Complete visual identity system including 3 logo concepts, vector files, and full brand guidelines.</p>
+<div class="flex items-center gap-md mb-lg">
+<div class="flex items-center gap-xs font-mono-label text-mono-label text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                            4 Days Delivery
+                        </div>
+<div class="flex items-center gap-xs font-mono-label text-mono-label text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">autorenew</span>
+                            2 Revisions
+                        </div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full bg-inverse-primary text-on-primary font-mono-label text-mono-label py-md px-md rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-primary-container hover:shadow-[0_0_20px_rgba(77,142,255,0.3)] transition-all duration-300 flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+                        Hire &amp; Lock Escrow
+                    </button>
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-sm opacity-70">Gasless transaction supported on Polygon.</p>
+</div>
+<!-- Freelancer Profile Snippet -->
+<div class="bg-surface-container-low/40 backdrop-blur-md border border-white/10 p-md rounded-xl flex items-center gap-md hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-outline-variant relative">
+<img alt="Professional headshot of a female freelance designer in a cyberpunk-inspired studio setting. The lighting features soft neon blue and cyan rim lights against a dark corporate background. The mood is confident, creative, and strictly professional within a Web3 tech context." class="w-full h-full object-cover" data-alt="Professional headshot of a female freelance designer in a cyberpunk-inspired studio setting. The lighting features soft neon blue and cyan rim lights against a dark corporate background. The mood is confident, creative, and strictly professional within a Web3 tech context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIw7z4jpmmoms0eCutjgYhXmAcLJLHeahc-oIGLIDQdx7TKXhj3gBafuemRV6DOHVhEXL-KXg82YDM4p2B28iKupwj7uy24EWR20DOb9_VMvvQd0peclkO9XRNE6e0T4OgBYSi2Ec5ywkCqfLyJEfjSQQYqa4EcbOIz3YGdpgoDps2v8Iu7DVbJXgDFRJOsmsRCvJbYIn9zbE91yUxu84bGpe8nc2-sGCsZwbrf-nvMAGsHyTxbJ9YcEEoyota9bgw6kdVXFuFP1Y"/>
+<!-- Online Status -->
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-secondary-fixed rounded-full border border-background"></div>
+</div>
+<div class="flex-grow">
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">Alexia Vector</h4>
+<p class="font-mono-label text-mono-label text-primary">Level 2 Creator</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">arrow_forward</span>
+</div>
+<!-- Trust & Safety Escrow Box -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md relative overflow-hidden">
+<!-- Subtle background pattern or tint could go here -->
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-secondary-fixed/5 rounded-full blur-2xl"></div>
+<div class="flex items-center gap-sm mb-sm relative z-10">
+<span class="material-symbols-outlined text-secondary-fixed icon-fill text-[24px]">verified_user</span>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">Smart Contract Protected</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md relative z-10">
+                        Your funds are secured in a decentralized escrow until you approve the final delivery.
+                    </p>
+<!-- Escrow Steps Tracker -->
+<div class="relative z-10 pl-sm border-l-2 border-outline-variant space-y-md">
+<div class="relative">
+<div class="absolute -left-[23px] top-1 w-3 h-3 bg-secondary-fixed rounded-full shadow-[0_0_10px_rgba(0,250,217,0.5)] ring-4 ring-background"></div>
+<h5 class="font-mono-label text-mono-label text-secondary-fixed mb-xs">Step 1: Lock Payment</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-xs">Funds are held safely in the GigChain smart contract.</p>
+</div>
+<div class="relative opacity-50">
+<div class="absolute -left-[23px] top-1 w-3 h-3 bg-outline-variant rounded-full ring-4 ring-background"></div>
+<h5 class="font-mono-label text-mono-label text-on-surface mb-xs">Step 2: Work in Progress</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-xs">Freelancer completes the work according to agreed terms.</p>
+</div>
+<div class="relative opacity-50">
+<div class="absolute -left-[23px] top-1 w-3 h-3 bg-outline-variant rounded-full ring-4 ring-background"></div>
+<h5 class="font-mono-label text-mono-label text-on-surface mb-xs">Step 3: Approve &amp; Release</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-xs">You review the work. Upon approval, funds are released.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Shared Component -->
+<footer class="w-full py-xl px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-md bg-surface-container-lowest border-t border-outline-variant mt-auto">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<span class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">GigChain</span>
+<p class="font-body-sm text-body-sm text-secondary-fixed-dim">© 2024 GigChain Protocol. Secured by Ethereum.</p>
+</div>
+<ul class="flex flex-wrap items-center justify-center gap-md md:gap-lg">
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Terms of Service</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Privacy Policy</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Whitepaper</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Documentation</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Support</a></li>
+</ul>
+</footer>
+</body></html>

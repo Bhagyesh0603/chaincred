@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Post a Gig - GigChain</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-on-surface": "#2e2f43",
+                      "tertiary-fixed-dim": "#d0bcff",
+                      "on-background": "#e1e0fb",
+                      "error-container": "#93000a",
+                      "tertiary": "#d0bcff",
+                      "on-primary-fixed": "#001a42",
+                      "on-surface-variant": "#c2c6d6",
+                      "surface-container-lowest": "#0b0c1f",
+                      "secondary": "#e5fff7",
+                      "primary-container": "#4d8eff",
+                      "on-tertiary-container": "#340080",
+                      "surface-container-high": "#27283d",
+                      "secondary-fixed-dim": "#00dfc1",
+                      "surface-container-low": "#191a2d",
+                      "on-primary-container": "#00285d",
+                      "background": "#111225",
+                      "secondary-container": "#00f8d7",
+                      "primary-fixed-dim": "#adc6ff",
+                      "on-secondary-container": "#006e5e",
+                      "on-tertiary-fixed": "#23005c",
+                      "on-secondary-fixed": "#00201b",
+                      "surface-tint": "#adc6ff",
+                      "surface-variant": "#323348",
+                      "inverse-primary": "#005ac2",
+                      "on-surface": "#e1e0fb",
+                      "outline": "#8c909f",
+                      "tertiary-container": "#a078ff",
+                      "secondary-fixed": "#18fedd",
+                      "tertiary-fixed": "#e9ddff",
+                      "surface": "#111225",
+                      "on-error": "#690005",
+                      "on-primary-fixed-variant": "#004395",
+                      "on-primary": "#002e6a",
+                      "primary": "#adc6ff",
+                      "inverse-surface": "#e1e0fb",
+                      "on-tertiary-fixed-variant": "#5516be",
+                      "outline-variant": "#424754",
+                      "surface-bright": "#37374d",
+                      "surface-container": "#1d1e32",
+                      "on-error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#005045",
+                      "surface-dim": "#111225",
+                      "error": "#ffb4ab",
+                      "on-secondary": "#00382f",
+                      "surface-container-highest": "#323348",
+                      "primary-fixed": "#d8e2ff",
+                      "on-tertiary": "#3c0091"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "64px",
+                      "lg": "40px",
+                      "md": "24px",
+                      "sm": "16px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "xs": "8px",
+                      "max-width": "1280px",
+                      "base": "4px",
+                      "margin-desktop": "80px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Geist"],
+                      "data-point": ["JetBrains Mono"],
+                      "body-md": ["Inter"],
+                      "headline-lg-mobile": ["Geist"],
+                      "mono-label": ["JetBrains Mono"],
+                      "headline-lg": ["Geist"],
+                      "body-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                      "data-point": ["14px", { "lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                      "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }],
+                      "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                      "mono-label": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                      "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                      "body-sm": ["14px", { "lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400" }]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #111225;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(24, 254, 221, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(173, 198, 255, 0.03) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .input-glow:focus {
+            box-shadow: 0 0 20px rgba(24, 254, 221, 0.15);
+            border-color: #18fedd;
+        }
+
+        .ai-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(24, 254, 221, 0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -100% 0; }
+            100% { background-position: 100% 0; }
+        }
+
+        /* New AI Animations */
+        .scan-line {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #18fedd, transparent);
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            box-shadow: 0 0 10px #18fedd;
+        }
+
+        .scanning .scan-line {
+            animation: scan 2s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+
+        .data-grid {
+            background-image: 
+                linear-gradient(rgba(24, 254, 221, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(24, 254, 221, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .scanning .data-grid {
+            opacity: 1;
+            animation: data-flow 10s linear infinite;
+        }
+
+        @keyframes data-flow {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 20px; }
+        }
+
+        .text-stream {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: streamIn 0.5s forwards;
+        }
+
+        @keyframes streamIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .btn-glow-hover:hover {
+            box-shadow: 0 0 15px rgba(173, 198, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased selection:bg-secondary-fixed selection:text-background">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 left-0 w-full z-[100] flex items-center justify-between px-margin-mobile md:px-margin-desktop py-4 bg-background/40 backdrop-blur-md shadow-[0_0_20px_rgba(0,250,217,0.05)] border-b border-white/10">
+<div class="flex items-center gap-xl">
+<span class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-secondary-fixed tracking-tight">GigChain</span>
+<div class="hidden md:flex gap-lg items-center">
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/20 transition-all duration-300 px-3 py-2 rounded-md font-body-md text-body-md active:scale-95 duration-150" href="#">Explore</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/20 transition-all duration-300 px-3 py-2 rounded-md font-body-md text-body-md active:scale-95 duration-150" href="#">My Gigs</a>
+<!-- Active State Applied Here based on Intent -->
+<a class="text-secondary-fixed border-b-2 border-secondary-fixed pb-1 px-3 pt-2 font-body-md text-body-md" href="#">Post a Gig</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/20 transition-all duration-300 px-3 py-2 rounded-md font-body-md text-body-md active:scale-95 duration-150" href="#">Governance</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="hidden md:flex items-center gap-2 bg-surface-variant/50 hover:bg-surface-variant border border-outline/20 px-4 py-2 rounded-full transition-all text-on-surface font-mono-label text-mono-label">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed shadow-[0_0_8px_#18fedd]"></span>
+                Connect Wallet
+            </button>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[120px] pb-xl px-margin-mobile md:px-margin-desktop flex justify-center items-start">
+<div class="w-full max-w-3xl flex flex-col gap-lg">
+<!-- Header -->
+<header class="flex flex-col gap-2">
+<h1 class="font-headline-xl text-headline-xl text-on-surface">Initialize Contract</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">Define your requirements and let our AI engine generate a comprehensive, smart-contract ready statement of work.</p>
+</header>
+<!-- Form Container (Glass Panel) -->
+<div class="glass-panel rounded-xl p-md md:p-lg flex flex-col gap-md relative">
+<!-- Step 1: Keyword & Generate -->
+<div class="flex flex-col gap-xs">
+<label class="font-mono-label text-mono-label text-secondary-fixed uppercase tracking-widest" for="keyword">01. Core Intent</label>
+<div class="flex flex-col md:flex-row gap-sm">
+<div class="relative flex-grow">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline/30 rounded-lg pl-12 pr-4 py-3 text-on-surface font-body-md text-body-md input-glow outline-none transition-all placeholder:text-outline/50" id="keyword" placeholder="e.g., Solidity Smart Contract Audit" type="text"/>
+</div>
+<button class="flex items-center justify-center gap-2 bg-primary/10 border border-primary/30 hover:border-primary/60 text-primary px-6 py-3 rounded-lg transition-all font-body-md text-body-md whitespace-nowrap active:scale-95 group btn-glow-hover relative overflow-hidden" id="ai-generate-btn">
+<span class="material-symbols-outlined text-primary group-hover:animate-pulse" id="ai-icon">auto_awesome</span>
+<span id="ai-btn-text">AI Generate</span>
+<div class="absolute inset-0 bg-primary/20 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"></div>
+</button>
+</div>
+</div>
+<!-- Step 2: Description Preview -->
+<div class="flex flex-col gap-xs pt-4 border-t border-outline/10">
+<div class="flex justify-between items-end mb-2">
+<label class="font-mono-label text-mono-label text-secondary-fixed uppercase tracking-widest" for="description">02. Statement of Work</label>
+<span class="font-mono-label text-[10px] text-outline-variant flex items-center gap-1" id="ai-status">
+<span class="material-symbols-outlined text-[12px] status-icon">memory</span> Powered by Gemini
+                            </span>
+</div>
+<div class="relative rounded-lg overflow-hidden" id="sow-container">
+<div class="absolute inset-0 data-grid pointer-events-none"></div>
+<div class="scan-line pointer-events-none z-10"></div>
+<textarea class="w-full bg-surface-container-lowest border border-outline/30 rounded-lg p-4 text-on-surface font-body-md text-body-md input-glow outline-none transition-all resize-none placeholder:text-outline/30 relative z-0" id="description" placeholder="Enter keywords above and click AI Generate to draft your SOW automatically..." rows="6"></textarea>
+<!-- Overlay for "Generating" State (Hidden by default) -->
+<div class="hidden absolute inset-0 bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center flex-col gap-3 z-20" id="generating-overlay">
+<span class="material-symbols-outlined text-secondary-fixed animate-spin text-3xl">sync</span>
+<span class="font-mono-label text-mono-label text-secondary-fixed tracking-widest ai-shimmer">SYNTHESIZING PROTOCOL...</span>
+</div>
+</div>
+</div>
+<!-- Step 3: Compensation -->
+<div class="flex flex-col gap-xs pt-4 border-t border-outline/10">
+<label class="font-mono-label text-mono-label text-secondary-fixed uppercase tracking-widest" for="price">03. Escrow Allocation</label>
+<div class="w-full md:w-1/2 relative">
+<input class="w-full bg-surface-container-lowest border border-outline/30 rounded-lg pl-4 pr-16 py-3 text-on-surface font-data-point text-data-point input-glow outline-none transition-all" id="price" placeholder="0.00" type="number"/>
+<div class="absolute right-0 top-0 bottom-0 flex items-center pr-4 border-l border-outline/20 pl-3 my-2 text-outline-variant font-mono-label text-mono-label">
+                            USDC
+                        </div>
+</div>
+</div>
+</div>
+<!-- Action Area -->
+<div class="flex flex-col items-center gap-4 mt-sm">
+<button class="w-full bg-secondary-fixed text-on-secondary-fixed font-headline-lg-mobile text-headline-lg-mobile md:text-[24px] py-4 rounded-xl hover:bg-secondary transition-colors shadow-[0_0_20px_rgba(24,254,221,0.2)] hover:shadow-[0_0_30px_rgba(24,254,221,0.4)] flex items-center justify-center gap-3 active:scale-[0.98]">
+                    Post to GigChain Free!
+                    <span class="material-symbols-outlined">rocket_launch</span>
+</button>
+<div class="flex items-center gap-2 bg-surface-variant/40 border border-outline/20 px-4 py-2 rounded-full">
+<span class="material-symbols-outlined text-secondary-fixed text-[16px]">verified_user</span>
+<span class="font-mono-label text-mono-label text-on-surface-variant uppercase tracking-wide">Gasless Signature Required</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-xl px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-md bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex flex-col md:flex-row items-center gap-md">
+<span class="font-headline-lg text-headline-lg text-primary">GigChain</span>
+<span class="font-body-sm text-body-sm text-secondary-fixed-dim">© 2024 GigChain Protocol. Secured by Ethereum.</span>
+</div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Whitepaper</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Documentation</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Support</a>
+</div>
+</footer>
+<!-- Interactive Script for AI Simulation -->
+<script>
+        document.getElementById('ai-generate-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            const keywordInput = document.getElementById('keyword').value;
+            if(!keywordInput) return;
+
+            const textarea = document.getElementById('description');
+            const sowContainer = document.getElementById('sow-container');
+            const aiStatus = document.getElementById('ai-status');
+            const aiIcon = document.getElementById('ai-icon');
+            const aiBtnText = document.getElementById('ai-btn-text');
+            
+            // Add processing states
+            sowContainer.classList.add('scanning');
+            aiStatus.classList.add('text-secondary-fixed', 'animate-pulse');
+            aiStatus.innerHTML = '<span class="material-symbols-outlined text-[12px]">memory</span> AI Engine Active...';
+            
+            aiIcon.textContent = 'sync';
+            aiIcon.classList.add('animate-spin');
+            aiBtnText.textContent = 'Processing';
+            
+            // Clear current textarea for stream effect
+            textarea.value = '';
+            textarea.classList.add('ai-shimmer');
+
+            const resultText = `### Statement of Work: ${keywordInput}\n\n**Objective:**\nDeliver a comprehensive, production-ready implementation of the requested specification.\n\n**Scope of Delivery:**\n1. Initial architecture review and technical documentation.\n2. Core development phase adhering to Web3 security standards.\n3. Comprehensive testing suite (unit and integration).\n\n**Acceptance Criteria:**\n- All code must pass automated linting and security scans.\n- Documentation must be complete and legible.\n- Final deliverables deployed to requested testnet environment for client approval.`;
+            
+            // Simulate Streaming API Call delay
+            setTimeout(() => {
+                sowContainer.classList.remove('scanning');
+                aiStatus.classList.remove('text-secondary-fixed', 'animate-pulse');
+                aiStatus.innerHTML = '<span class="material-symbols-outlined text-[12px] text-secondary-fixed">check_circle</span> Generated by Gemini';
+                
+                aiIcon.textContent = 'auto_awesome';
+                aiIcon.classList.remove('animate-spin');
+                aiBtnText.textContent = 'AI Generate';
+                
+                textarea.classList.remove('ai-shimmer');
+                textarea.value = resultText;
+                
+                // Add stream-in animation class
+                textarea.classList.add('text-stream');
+                
+                // Add a brief glow to show it updated
+                textarea.classList.add('border-secondary-fixed', 'shadow-[0_0_15px_rgba(24,254,221,0.2)]');
+                setTimeout(() => {
+                    textarea.classList.remove('border-secondary-fixed', 'shadow-[0_0_15px_rgba(24,254,221,0.2)]', 'text-stream');
+                }, 1000);
+            }, 2500);
+        });
+    </script>
+</body></html>

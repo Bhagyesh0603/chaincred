@@ -1,14 +1,12 @@
-import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
 
 export async function POST(req: Request) {
   try {
     const { title, description, price, freelancer, txHash } = await req.json();
 
     if (!title || !description || !price || !freelancer) {
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+      return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
     // Since we are mocking the smart contract sequence in the dashboard for now, 
@@ -29,7 +27,10 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ success: true, gig });
   } catch (error: any) {
-    console.error('[gigs] DB Error:', error);
-    return NextResponse.json({ error: error.message || 'Error saving to DB' }, { status: 500 });
+    console.error("[gigs] DB Error:", error);
+    return NextResponse.json(
+      { error: error.message || "Error saving to DB" },
+      { status: 500 }
+    );
   }
 }

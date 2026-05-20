@@ -1,66 +1,84 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useUGFModal } from "@tychilabs/react-ugf";
 import { parseEther } from "viem";
 import { useAccount } from "wagmi";
-import { BrowserProvider } from "ethers";
-
-import { Contract } from "ethers";
+import { BrowserProvider, Contract } from "ethers";
+import {
+  ArrowLeft,
+  Lock,
+  Sparkles,
+  Wand2,
+} from "lucide-react";
 
 const GIGCHAIN_ABI = [
   {
-    "inputs": [
-      { "internalType": "string", "name": "_title", "type": "string" },
-      { "internalType": "string", "name": "_description", "type": "string" },
-      { "internalType": "uint256", "name": "_price", "type": "uint256" }
+    inputs: [
+      { internalType: "string", name: "_title", type: "string" },
+      { internalType: "string", name: "_description", type: "string" },
+      { internalType: "uint256", name: "_price", type: "uint256" },
     ],
-    "name": "postGig",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  }
+    name: "postGig",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
 ] as const;
 
-// We will replace this after we deploy the contract!
 const GIGCHAIN_ADDRESS = "0x0000000000000000000000000000000000000000";
 
 export default function PostGigPage() {
   const router = useRouter();
-  const [keywords, setKeywords] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [isPublishing, setIsPublishing] = useState(false);
-  const [price, setPrice] = useState("10"); // Default 10 USDC/ETH
-  const [gigData, setGigData] = useState<{ title: string; description: string } | null>(null);
-  
   const { openUGF, result } = useUGFModal();
   const { address } = useAccount();
 
-  // Handle result from UGF Modal
+  const [keywords, setKeywords] = useState("");
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [price, setPrice] = useState("0.00");
+  const [loading, setLoading] = useState(false);
+  const [isPublishing, setIsPublishing] = useState(false);
+
+  const previewTitle = title.trim() || "Untitled Gig";
+  const previewDescription = description.trim() || "Your description will appear here. Start typing to see the magic...";
+  const previewPrice = useMemo(() => {
+    const numericPrice = Number(price);
+    if (!Number.isFinite(numericPrice) || numericPrice <= 0) {
+      return "0.00";
+    }
+    return numericPrice.toFixed(2);
+  }, [price]);
+
   useEffect(() => {
-    if (result?.txHash && isPublishing && gigData && address) {
-      // Save it to the database once gasless tx completes
+    if (result?.txHash && isPublishing && address) {
       fetch("/api/gigs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          title: gigData.title,
-          description: gigData.description,
-          price: price,
+          title: title.trim(),
+          description: description.trim(),
+          price,
           freelancer: address,
-          txHash: result.txHash
+          txHash: result.txHash,
+        }),
+      })
+        .then(() => {
+          setIsPublishing(false);
+          alert(`Gig Posted Gasless-ly! TxHash: ${result.txHash}`);
+          router.push("/dashboard");
         })
-      }).then(() => {
-        setIsPublishing(false);
-        alert(`Gig Posted Gasless-ly! TxHash: ${result.txHash}`);
-        router.push("/dashboard");
-      });
+        .catch((error) => {
+          console.error("Failed to save gig:", error);
+          setIsPublishing(false);
+        });
     }
-  }, [result, isPublishing, gigData, price, address, router]);
+  }, [result, isPublishing, address, title, description, price, router]);
 
   const generateGig = async () => {
-    if (!keywords) return;
+    if (!keywords.trim()) return;
     setLoading(true);
     try {
       const res = await fetch("/api/generate", {
@@ -70,7 +88,8 @@ export default function PostGigPage() {
       });
       const data = await res.json();
       if (res.ok) {
-        setGigData({ title: data.title, description: data.description });
+        setTitle(data.title ?? "");
+        setDescription(data.description ?? "");
       } else {
         alert(data.error || "Failed to generate gig");
       }
@@ -83,45 +102,44 @@ export default function PostGigPage() {
   };
 
   const publishGig = async () => {
-    if (!gigData) return;
+    if (!title.trim() || !description.trim()) {
+      alert("Please add a title and description.");
+      return;
+    }
+
     if (!address) {
       alert("Please connect your wallet first!");
       return;
     }
-    
+
+    if (GIGCHAIN_ADDRESS === "0x0000000000000000000000000000000000000000") {
+      alert("Please deploy the Smart Contract first and insert the Address!");
+      return;
+    }
+
     setIsPublishing(true);
     try {
-      if (GIGCHAIN_ADDRESS === "0x0000000000000000000000000000000000000000") {
-         alert("Please deploy the Smart Contract first and insert the Address!");
-         setIsPublishing(false);
-         return;
-      }
-
-      // We need to request the modern injected provider
       if (!(window as any).ethereum) {
-         alert("No ethereum wallet found");
-         setIsPublishing(false);
-         return;
+        alert("No ethereum wallet found");
+        setIsPublishing(false);
+        return;
       }
 
       const provider = new BrowserProvider((window as any).ethereum);
       const signer = await provider.getSigner();
 
-      // Encode the transaction data
       const contract = new Contract(GIGCHAIN_ADDRESS, GIGCHAIN_ABI, signer);
       const tx = await contract.postGig.populateTransaction(
-        gigData.title, 
-        gigData.description, 
+        title.trim(),
+        description.trim(),
         parseEther(price)
       );
 
-      // Open the UGF Modal for gasless confirmation
       openUGF({
         signer,
         tx,
-        destChainId: "84532" // Base Sepolia
+        destChainId: "84532",
       });
-
     } catch (error) {
       console.error("Gasless Tx Failed:", error);
       alert("Error publishing gig. See console.");
@@ -130,52 +148,163 @@ export default function PostGigPage() {
   };
 
   return (
-    <div className="container mx-auto max-w-2xl py-12 px-4 gap-6 flex flex-col">
-      <h1 className="text-3xl font-bold">Post a new Gig</h1>
+    <div className="relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-40" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-[360px] w-[360px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.25),rgba(0,0,0,0)_60%)] blur-3xl" />
 
-      <div className="bg-gray-100 dark:bg-gray-900 p-6 rounded-xl space-y-4">
-        <label className="block font-medium">Keywords or idea for your Gig</label>
-        <textarea
-          className="w-full p-3 rounded border dark:bg-gray-800 dark:border-gray-700"
-          rows={3}
-          placeholder="e.g. Modern minimalist logo design for tech startup"
-          value={keywords}
-          onChange={(e) => setKeywords(e.target.value)}
-        />
-        <button onClick={generateGig} disabled={loading || !keywords} className="w-full py-2 bg-blue-600 text-white rounded font-medium disabled:opacity-50 transition-opacity">
-          {loading ? "Generating using AI..." : "Generate Professional Description"}
-        </button>
-      </div>
+      <div className="relative max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 pt-28 pb-20">
+        <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-white/50">
+          <Link href="/dashboard" className="inline-flex items-center gap-2 hover:text-white transition-colors">
+            <ArrowLeft className="h-4 w-4" />
+            Dashboard
+          </Link>
+        </div>
 
-      {gigData && (
-        <div className="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 space-y-4 shadow-sm">
-          <h2 className="text-xl font-bold">{gigData.title}</h2>
-          <div className="whitespace-pre-wrap text-gray-700 dark:text-gray-300">
-            {gigData.description}
-          </div>
+        <div className="mt-6 flex flex-col gap-2">
+          <h1 className="font-display text-3xl sm:text-4xl text-white">Post a Gig</h1>
+          <p className="text-sm text-white/60">Your transaction is gasless. Powered by UGF.</p>
+        </div>
 
-          <div className="pt-4 flex gap-4">
-            <div className="flex-1">
-              <label className="block text-sm font-medium mb-1">Price (ETH/USDC)</label>
-              <input 
-                type="number" 
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
-                className="w-full p-2 border rounded dark:bg-gray-800 dark:border-gray-700" 
-              />
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-10">
+          <div className="flex flex-col gap-6">
+            <div className="glass-panel rounded-2xl p-6 relative overflow-hidden">
+              <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-white/60">
+                <Sparkles className="h-4 w-4" />
+                AI Description Generator
+              </div>
+
+              <div className="mt-4 flex flex-col gap-4">
+                <textarea
+                  value={keywords}
+                  onChange={(event) => setKeywords(event.target.value)}
+                  rows={3}
+                  className="w-full rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-white/90 placeholder:text-white/30 outline-none transition input-glow"
+                  placeholder="Describe your skill e.g. React Developer"
+                />
+
+                <button
+                  onClick={generateGig}
+                  disabled={loading || !keywords.trim()}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-white/20 disabled:opacity-50"
+                >
+                  <Wand2 className="h-4 w-4" />
+                  {loading ? "Generating..." : "Generate with AI"}
+                </button>
+              </div>
+
+              {loading && (
+                <div className="absolute inset-0 bg-black/70 backdrop-blur-sm flex flex-col items-center justify-center gap-3 text-white/80 animate-shimmer">
+                  <Sparkles className="h-6 w-6" />
+                  <span className="text-xs uppercase tracking-[0.3em]">Synthesizing</span>
+                </div>
+              )}
+            </div>
+
+            <div className="glass-panel rounded-2xl p-6 space-y-5">
+              <div className="space-y-2">
+                <label className="text-[11px] uppercase tracking-[0.3em] text-white/50">Gig Title</label>
+                <input
+                  value={title}
+                  onChange={(event) => setTitle(event.target.value)}
+                  className="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white/90 placeholder:text-white/30 outline-none transition input-glow"
+                  placeholder="e.g. Smart Contract Audit"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-[11px] uppercase tracking-[0.3em] text-white/50">Description</label>
+                <textarea
+                  value={description}
+                  onChange={(event) => setDescription(event.target.value)}
+                  rows={6}
+                  className="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white/90 placeholder:text-white/30 outline-none transition input-glow resize-none"
+                  placeholder="Detail what you will deliver..."
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-[11px] uppercase tracking-[0.3em] text-white/50">Price</label>
+                <div className="relative">
+                  <input
+                    value={price}
+                    onChange={(event) => setPrice(event.target.value)}
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    className="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 pr-20 text-sm text-white/90 placeholder:text-white/30 outline-none transition input-glow"
+                    placeholder="0.00"
+                  />
+                  <div className="absolute inset-y-0 right-3 flex items-center text-[10px] uppercase tracking-[0.3em] text-white/40">
+                    USDC
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col items-center gap-4">
+              <button
+                onClick={publishGig}
+                disabled={isPublishing}
+                className="w-full rounded-2xl bg-white px-6 py-4 text-sm font-semibold uppercase tracking-[0.25em] text-black transition hover:shadow-[0_0_30px_rgba(255,255,255,0.25)] disabled:opacity-50"
+              >
+                {isPublishing ? "Publishing..." : "Post to GigChain — Free!"}
+              </button>
+
+              <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-[10px] uppercase tracking-[0.3em] text-white/60">
+                <Lock className="h-4 w-4" />
+                You only sign a message. No ETH required.
+              </div>
             </div>
           </div>
 
-          <div className="pt-4 flex gap-4">
-            <button onClick={() => setGigData(null)} className="flex-1 py-2 rounded font-medium border border-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-              Discard
-            </button>
-            <button onClick={publishGig} disabled={isPublishing} className="flex-1 py-2 bg-green-600 text-white rounded font-medium hover:bg-green-700 transition-colors disabled:opacity-50">
-              {isPublishing ? "Posting..." : "Post to GigChain Free!"}
-            </button>
+          <div className="flex flex-col gap-6">
+            <div className="glass-panel rounded-2xl p-6">
+              <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.3em] text-white/50">
+                <span>Live Preview</span>
+                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1">Draft</span>
+              </div>
+
+              <div className="mt-4 rounded-2xl border border-white/10 bg-black/40 p-5">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center">
+                    <Sparkles className="h-5 w-5 text-white" />
+                  </div>
+                  <span className="text-[10px] uppercase tracking-[0.3em] text-white/50">Draft</span>
+                </div>
+
+                <h3 className="font-display text-lg text-white mt-4">{previewTitle}</h3>
+                <p className="text-sm text-white/60 mt-3 line-clamp-4">
+                  {previewDescription}
+                </p>
+
+                <div className="mt-6 flex items-end justify-between">
+                  <div>
+                    <div className="text-[10px] uppercase tracking-[0.3em] text-white/40">Fixed Rate</div>
+                    <div className="text-2xl font-semibold text-white">
+                      {previewPrice}
+                      <span className="text-[11px] uppercase tracking-[0.3em] text-white/50 ml-2">USDC</span>
+                    </div>
+                  </div>
+                  <div className="w-9 h-9 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white/80">
+                    <ArrowLeft className="h-4 w-4 rotate-180" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 text-sm text-white/60">
+              <div className="w-9 h-9 rounded-full border border-white/10 bg-white/5 flex items-center justify-center">
+                <Lock className="h-4 w-4" />
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-[0.3em] text-white/50">Escrow Protection</div>
+                <div className="text-sm text-white/70">Funds secured via smart contract.</div>
+              </div>
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

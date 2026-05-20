@@ -4,7 +4,12 @@ import { useAccount, useConnect, useDisconnect } from "wagmi";
 import { useState, useRef, useEffect } from "react";
 import { Wallet, ChevronDown, LogOut, Copy, Check } from "lucide-react";
 
-export function ConnectWalletButton() {
+type ConnectWalletButtonProps = {
+  variant?: "default" | "light";
+  className?: string;
+};
+
+export function ConnectWalletButton({ variant = "default", className }: ConnectWalletButtonProps) {
   const { address, isConnected, chain } = useAccount();
   const { connectors, connect, isPending } = useConnect();
   const { disconnect } = useDisconnect();
@@ -12,6 +17,16 @@ export function ConnectWalletButton() {
   const [showWallets, setShowWallets] = useState(false);
   const [copied, setCopied] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const connectButtonClasses =
+    variant === "light"
+      ? "flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black shadow-[0_10px_24px_rgba(255,255,255,0.15)] hover:bg-zinc-200 transition-all"
+      : "flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground px-5 py-2.5 rounded-xl font-medium transition-colors disabled:opacity-50 text-sm";
+
+  const connectedButtonClasses =
+    variant === "light"
+      ? "flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-medium text-white hover:bg-white/20 transition-colors"
+      : "flex items-center gap-2 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors rounded-xl px-4 py-2.5 text-sm font-medium";
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -42,7 +57,7 @@ export function ConnectWalletButton() {
       <div className="relative" ref={dropdownRef}>
         <button
           onClick={() => setShowDropdown(!showDropdown)}
-          className="flex items-center gap-2 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors rounded-xl px-4 py-2.5 text-sm font-medium"
+          className={`${connectedButtonClasses} ${className ?? ""}`.trim()}
         >
           <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
           <span className="font-mono">{truncatedAddress}</span>
@@ -85,7 +100,7 @@ export function ConnectWalletButton() {
       <button
         onClick={() => setShowWallets(!showWallets)}
         disabled={isPending}
-        className="flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground px-5 py-2.5 rounded-xl font-medium transition-colors disabled:opacity-50 text-sm"
+        className={`${connectButtonClasses} ${className ?? ""}`.trim()}
       >
         <Wallet className="w-4 h-4" />
         {isPending ? "Connecting..." : "Connect Wallet"}
