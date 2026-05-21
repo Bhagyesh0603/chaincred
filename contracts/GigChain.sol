@@ -1,5 +1,10 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.20;
+pragma solidity ^0.8c.20;
+
+interface IERC20 {
+    function transferFrom(address sender, address recipient, uint256 amount) external returns (bool);
+    function transfer(address recipient, uint256 amount) external returns (bool);
+}
 
 contract GigChain {
     struct Gig {
@@ -7,7 +12,7 @@ contract GigChain {
         address freelancer;
         string title;
         string description;
-        uint256 price; // In Wei
+        uint256 price; // In Token Decimals
         bool isActive;
     }
 
@@ -22,6 +27,8 @@ contract GigChain {
 
     uint256 public nextGigId;
     uint256 public nextOrderId;
+    
+    IERC20 public paymentToken;
 
     mapping(uint256 => Gig) public gigs;
     mapping(uint256 => Order) public orders;
@@ -29,6 +36,10 @@ contract GigChain {
     event GigPosted(uint256 indexed gigId, address indexed freelancer, string title, uint256 price);
     event OrderPlaced(uint256 indexed orderId, uint256 indexed gigId, address indexed client, uint256 amount);
     event OrderCompleted(uint256 indexed orderId, address indexed freelancer, uint256 amount);
+
+    constructor(address _paymentTokenAddress) {
+        paymentToken = IERC20(_paymentTokenAddress);
+    }
 
     // Post a new Gig to the marketplace
     function postGig(string memory _title, string memory _description, uint256 _price) external {
@@ -48,21 +59,23 @@ contract GigChain {
     }
 
     // Client locks the payment in escrow
-    function lockPayment(uint256 _gigId) external payable {
+    function lockPayment(uint256 _gigId) external {
         Gig storage gig = gigs[_gigId];
         require(gig.isActive, "Gig is not active");
-        require(msg.value == gig.price, "Must send exact gig price");
+        
+        // Transfer the ERC20 token from the client to this smart contract
+        require(paymentToken.transferFrom(msg.sender, address(this), gig.price), "Payment transfer failed");
 
         orders[nextOrderId] = Order({
             id: nextOrderId,
             gigId: _gigId,
             client: msg.sender,
-            amount: msg.value,
+            amount: gig.price,
             isCompleted: false,
             isRefunded: false
         });
 
-        emit OrderPlaced(nextOrderId, _gigId, msg.sender, msg.value);
+        emit OrderPlaced(nextOrderId, _gigId, msg.sender, gig.price);
         nextOrderId++;
     }
 
@@ -76,7 +89,9 @@ contract GigChain {
         Gig storage gig = gigs[order.gigId];
 
         order.isCompleted = true;
-        payable(gig.freelancer).transfer(order.amount);
+        
+        // Transfer the ERC20 token from the smart contract to the freelancer
+        require(paymentToken.transfer(gig.freelancer, order.amount), "Release transfer failed");
 
         emit OrderCompleted(_orderId, gig.freelancer, order.amount);
     }

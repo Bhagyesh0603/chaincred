@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 
 export async function POST(req: Request) {
   try {
-    const { title, description, price, freelancer, txHash } = await req.json();
+    const { title, description, price, freelancer, txHash, imageUrl } = await req.json();
 
     if (!title || !description || !price || !freelancer) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -21,6 +21,7 @@ export async function POST(req: Request) {
         description: description,
         category: "Freelance", // Default mock category
         price: parseFloat(price),
+        imageUrl: imageUrl || null,
         active: true,
       }
     });

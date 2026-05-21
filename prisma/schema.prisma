@@ -18,6 +18,7 @@ model Gig {
   description   String
   category      String
   price         Float              // in Mock USD
+  imageUrl      String?
   active        Boolean  @default(true)
   createdAt     DateTime @default(now())
   orders        Order[]
@@ -31,6 +32,8 @@ model Order {
   client        String
   freelancer    String
   amount        Float
-  status        String   @default("active")  // active|completed|disputed
+  status        String   @default("active")  // active|delivered|completed|disputed
   lockTxHash    String
+  deliverableUrl String?
+  aiDisputeReason String?
 }

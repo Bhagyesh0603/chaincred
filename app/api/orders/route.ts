@@ -17,7 +17,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Gig not found" }, { status: 404 });
     }
 
-    const contractId = Date.now();
+    const contractId = Math.floor(Math.random() * 1000000000);
     const order = await prisma.order.create({
       data: {
         contractId,
@@ -35,6 +35,41 @@ export async function POST(req: Request) {
     console.error("[orders] DB Error:", error);
     return NextResponse.json(
       { error: error?.message || "Error creating order" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function PATCH(req: Request) {
+  try {
+    const body = await req.json();
+    const { orderId, status, deliverableUrl } = body;
+
+    if (!orderId) {
+      return NextResponse.json({ error: "Missing orderId" }, { status: 400 });
+    }
+
+    const updateData: any = {};
+    if (status) updateData.status = status;
+    if (deliverableUrl) updateData.deliverableUrl = deliverableUrl;
+
+    const order = await prisma.order.update({
+      where: { id: Number(orderId) },
+      data: updateData,
+    });
+
+    if (status === 'completed') {
+      await prisma.gig.update({
+        where: { id: order.gigId },
+        data: { active: false }
+      });
+    }
+
+    return NextResponse.json({ success: true, order });
+  } catch (error: any) {
+    console.error("[orders PATCH] DB Error:", error);
+    return NextResponse.json(
+      { error: error?.message || "Error updating order" },
       { status: 500 }
     );
   }
