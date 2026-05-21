@@ -7,8 +7,10 @@ const ai = new GoogleGenAI({
 });
 
 export async function POST(req: Request) {
+  let orderId: number | null = null;
   try {
-    const { orderId } = await req.json();
+    const body = await req.json();
+    orderId = body.orderId ? Number(body.orderId) : null;
 
     if (!orderId) {
       return NextResponse.json({ error: 'Missing orderId' }, { status: 400 });
@@ -91,10 +93,12 @@ Return ONLY a JSON object with this exact structure (no markdown fences):
     const mockVerdict = "refund";
     const mockReason = "AI analysis failed, defaulting to client protection refund.";
     
-    await prisma.order.update({
-      where: { id: Number(orderId) || 0 },
-      data: { status: 'disputed_refunded', aiDisputeReason: mockReason }
-    }).catch(() => {});
+    if (orderId) {
+      await prisma.order.update({
+        where: { id: orderId },
+        data: { status: 'disputed_refunded', aiDisputeReason: mockReason }
+      }).catch(() => {});
+    }
 
     return NextResponse.json({
       verdict: mockVerdict,
