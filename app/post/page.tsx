@@ -5,17 +5,13 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useUGFModal } from "@tychilabs/react-ugf";
 import { parseEther } from "viem";
-import { useAccount, useSignMessage } from "wagmi";
-import { UGFStepperModal } from "@/components/ugf-stepper-modal";
+import { useAccount } from "wagmi";
 import { BrowserProvider, Contract } from "ethers";
-import { audio } from "@/lib/audio";
 import {
   ArrowLeft,
   Lock,
   Sparkles,
   Wand2,
-  Loader2,
-  ShieldAlert
 } from "lucide-react";
 
 const GIGCHAIN_ABI = [
@@ -38,16 +34,12 @@ export default function PostGigPage() {
   const router = useRouter();
   const { openUGF, result } = useUGFModal();
   const { address } = useAccount();
-  const { signMessageAsync } = useSignMessage();
-  const [stepperOpen, setStepperOpen] = useState(false);
 
   const [keywords, setKeywords] = useState("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("0.00");
-  const [imageUrl, setImageUrl] = useState("");
   const [loading, setLoading] = useState(false);
-  const [aiLoadingStep, setAiLoadingStep] = useState(0);
   const [isPublishing, setIsPublishing] = useState(false);
 
   const previewTitle = title.trim() || "Untitled Gig";
@@ -71,7 +63,6 @@ export default function PostGigPage() {
           price,
           freelancer: address,
           txHash: result.txHash,
-          imageUrl
         }),
       })
         .then(() => {
@@ -88,17 +79,6 @@ export default function PostGigPage() {
   const generateGig = async () => {
     if (!keywords.trim()) return;
     setLoading(true);
-    setAiLoadingStep(0);
-    
-    // Play initial sound and start interval
-    audio.playScanner();
-    const interval = setInterval(() => {
-      setAiLoadingStep((prev) => {
-        audio.playScanner();
-        return (prev + 1) % 4;
-      });
-    }, 850);
-
     try {
       const res = await fetch("/api/generate", {
         method: "POST",
@@ -109,7 +89,6 @@ export default function PostGigPage() {
       if (res.ok) {
         setTitle(data.title ?? "");
         setDescription(data.description ?? "");
-        if (data.imageUrl) setImageUrl(data.imageUrl);
       } else {
         alert(data.error || "Failed to generate gig");
       }
@@ -117,7 +96,6 @@ export default function PostGigPage() {
       console.error(error);
       alert("Error generating gig. Check console.");
     } finally {
-      clearInterval(interval);
       setLoading(false);
     }
   };
@@ -133,22 +111,34 @@ export default function PostGigPage() {
       return;
     }
 
+    if (GIGCHAIN_ADDRESS === "0x0000000000000000000000000000000000000000") {
+      alert("Please deploy the Smart Contract first and insert the Address!");
+      return;
+    }
+
     setIsPublishing(true);
     try {
       if (GIGCHAIN_ADDRESS === "0x0000000000000000000000000000000000000000") {
-         // MOCK MODE with Real MetaMask sign popup for authentic demo video
-         try {
-           await signMessageAsync({
-             message: `Universal Gas Framework Authorization:\n\nAction: Post Gasless Gig\nPlatform: GigChain\nGig Title: ${title.trim()}\nPrice: ${price} USDC\nGas Fee: $0.00 (Sponsored by Paymaster)\nPaymaster Account: UGF_Paymaster_Base_Sepolia`,
-           });
-         } catch (signErr) {
-           console.error("Signature rejected:", signErr);
-           setIsPublishing(false);
-           return;
-         }
+         // MOCK MODE: Simulate web3 transaction and save straight to database
+         await new Promise(resolve => setTimeout(resolve, 2500));
+         const mockHash = `0xMockGig${Date.now()}`;
          
-         // Open the premium UGF stepper progress modal
-         setStepperOpen(true);
+         await fetch("/api/gigs", {
+           method: "POST",
+           headers: { "Content-Type": "application/json" },
+           body: JSON.stringify({
+             title: title.trim(),
+             description: description.trim(),
+             price: price,
+             freelancer: address,
+             txHash: mockHash
+           })
+         });
+
+         alert(`✅ Mock: Gig Posted Gasless-ly! (Fake Hash: ${mockHash})`);
+         router.push("/dashboard");
+         
+         setIsPublishing(false);
          return;
       }
 
@@ -176,30 +166,6 @@ export default function PostGigPage() {
     } catch (error) {
       console.error("Gasless Tx Failed:", error);
       alert("Error publishing gig. See console.");
-      setIsPublishing(false);
-    }
-  };
-
-  const handleStepperComplete = async () => {
-    try {
-      const mockHash = `0xugfPost${Date.now()}`;
-      await fetch("/api/gigs", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title: title.trim(),
-          description: description.trim(),
-          price: price,
-          freelancer: address,
-          txHash: mockHash,
-          imageUrl
-        })
-      });
-      setStepperOpen(false);
-      router.push("/dashboard");
-    } catch (error) {
-      console.error("Failed to save gig:", error);
-      alert("Database save failed. Check console.");
     } finally {
       setIsPublishing(false);
     }
@@ -252,47 +218,9 @@ export default function PostGigPage() {
               </div>
 
               {loading && (
-                <div className="absolute inset-0 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center overflow-hidden">
-                  <style>{`
-                    @keyframes scan {
-                      0% { top: 0%; }
-                      50% { top: 100%; }
-                      100% { top: 0%; }
-                    }
-                  `}</style>
-                  
-                  {/* Holographic glowing scan line */}
-                  <div 
-                    className="absolute inset-x-0 h-[2.5px] bg-gradient-to-r from-transparent via-violet-400 to-transparent shadow-[0_0_20px_rgba(124,58,237,0.9)] z-20"
-                    style={{ animation: 'scan 2.5s ease-in-out infinite' }}
-                  />
-                  <div className="pointer-events-none absolute -top-12 h-24 w-24 rounded-full bg-violet-600/20 blur-2xl animate-pulse" />
-
-                  <Sparkles className="h-8 w-8 text-violet-400 animate-spin mb-4" />
-                  
-                  <div className="space-y-1">
-                    <span className="text-[10px] uppercase tracking-[0.25em] font-bold text-violet-300">
-                      AI Secure Escrow Optimizer
-                    </span>
-                    <h4 className="text-sm font-semibold text-white/90 font-display mt-1">
-                      Synthesizing Professional Proposal Brief
-                    </h4>
-                  </div>
-
-                  {/* High-tech status lines */}
-                  <div className="mt-6 w-full max-w-xs bg-white/[0.02] border border-white/5 rounded-xl p-3 text-left font-mono text-[9px] text-emerald-400 space-y-1">
-                    <div className="flex items-center gap-2">
-                      <Loader2 className="h-3 w-3 animate-spin text-violet-400 shrink-0" />
-                      {aiLoadingStep === 0 && <span>[AI-Scoping] Parsing keyword details...</span>}
-                      {aiLoadingStep === 1 && <span>[Milestones] Injecting contract milestones...</span>}
-                      {aiLoadingStep === 2 && <span>[Escrow] Auditing safety level parameters...</span>}
-                      {aiLoadingStep === 3 && <span>[Optimizing] Compiling beautiful proposal...</span>}
-                    </div>
-                    <div className="text-white/40 border-t border-white/5 pt-1.5 flex justify-between items-center mt-2.5 font-sans">
-                      <span>Escrow Feasibility Rating:</span>
-                      <span className="text-emerald-400 font-bold text-[10px] tracking-wide">99.4% ROBUST</span>
-                    </div>
-                  </div>
+                <div className="absolute inset-0 bg-black/70 backdrop-blur-sm flex flex-col items-center justify-center gap-3 text-white/80 animate-shimmer">
+                  <Sparkles className="h-6 w-6" />
+                  <span className="text-xs uppercase tracking-[0.3em]">Synthesizing</span>
                 </div>
               )}
             </div>
@@ -370,11 +298,6 @@ export default function PostGigPage() {
                 </div>
 
                 <h3 className="font-display text-lg text-white mt-4">{previewTitle}</h3>
-                
-                {imageUrl && (
-                  <div className="w-full h-32 rounded-xl mt-4 bg-cover bg-center border border-white/10" style={{ backgroundImage: `url(${imageUrl})` }} />
-                )}
-
                 <p className="text-sm text-white/60 mt-3 line-clamp-4">
                   {previewDescription}
                 </p>
@@ -406,15 +329,6 @@ export default function PostGigPage() {
           </div>
         </div>
       </div>
-
-      <UGFStepperModal
-        isOpen={stepperOpen}
-        onClose={() => setStepperOpen(false)}
-        title={title}
-        price={price}
-        actionType="post"
-        onComplete={handleStepperComplete}
-      />
     </div>
   );
 }

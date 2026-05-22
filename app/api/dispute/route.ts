@@ -35,7 +35,7 @@ Here is the original Gig Description:
 "${order.gig.description}"
 
 Here is the link to the freelancer's delivery:
-"${order.deliverableUrl || 'No delivery URL provided'}"
+"${(order as any).deliverableUrl || 'No delivery URL provided'}"
 
 Evaluate if the delivery matches the gig description. Since you cannot actually view the link, use your probabilistic judgement based on the context to invent a realistic scenario. 
 Sometimes rule in favor of the freelancer (verdict: "release"), sometimes in favor of the client (verdict: "refund").
