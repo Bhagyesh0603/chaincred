@@ -12,7 +12,7 @@ import {
   User,
   Wallet,
 } from "lucide-react";
-
+//hi
 export default function Home() {
   return (
     <div className="relative overflow-hidden">
